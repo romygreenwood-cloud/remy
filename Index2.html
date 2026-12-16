@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sidequests — Find Your Next Adventure</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #f6f5f0;
+    --dark: #252a23;
+    --green: #8ca879;
+    --light-green: #e7efdf;
+    --white: #fff;
+    --muted: #85877f;
+    --border: #eae9e2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button, input, select { font: inherit; }
+
+header {
+    height: 75px;
+    padding: 0 7%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font: 700 25px 'Space Grotesk';
+    letter-spacing: -1.5px;
+    cursor: pointer;
+}
+
+.logo span { color: var(--green); }
+
+nav {
+    display: flex;
+    gap: 7px;
+}
+
+nav button {
+    border: none;
+    background: transparent;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: #777;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+nav button:hover, nav button.active {
+    background: var(--light-green);
+    color: #567448;
+}
+
+.profile {
+    background: var(--dark);
+    color: white;
+    border-radius: 30px;
+    padding: 9px 15px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+main {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 0 25px;
+}
+
+.page { display: none; }
+.page.active { display: block; animation: appear .3s ease; }
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+    color: #7d996e;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 14px;
+}
+
+h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+h1 {
+    font-size: clamp(40px, 6vw, 65px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+}
+
+h1 span { color: var(--green); }
+
+h2 {
+    font-size: 30px;
+    letter-spacing: -1px;
+}
+
+h3 { letter-spacing: -.5px; }
+
+p { line-height: 1.6; }
+
+.muted { color: var(--muted); }
+
+.hero {
+    background: #e6eddf;
+    border-radius: 28px;
+    padding: 55px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero p {
+    color: #687363;
+    margin: 17px 0 25px;
+    max-width: 450px;
+}
+
+.hero-decoration {
+    position: absolute;
+    right: 8%;
+    top: 20%;
+    font-size: 120px;
+    transform: rotate(-15deg);
+}
+
+.btn {
+    border: none;
+    border-radius: 12px;
+    padding: 14px 21px;
+    background: var(--dark);
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.btn:hover { background: #617d52; transform: translateY(-2px); }
+
+.btn-light {
+    background: white;
+    color: var(--dark);
+    border: 1px solid var(--border);
+}
+
+.btn-light:hover { background: var(--light-green); color: var(--dark); }
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 42px 0 20px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.text-button {
+    border: none;
+    background: none;
+    color: #6e8c5e;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.stat {
+    background: white;
+    padding: 22px;
+    border-radius: 17px;
+    border: 1px solid var(--border);
+}
+
+.stat strong {
+    font: 700 30px 'Space Grotesk';
+    display: block;
+}
+
+.stat small { color: var(--muted); }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.quest-card {
+    background: white;
+    border-radius: 19px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    transition: .2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.quest-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px #0000000b;
+}
+
+.quest-emoji {
+    width: 53px;
+    height: 53px;
+    background: var(--light-green);
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    margin-bottom: 17px;
+}
+
+.quest-card h3 { font-size: 18px; }
+
+.quest-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 9px;
+    flex: 1;
+}
+
+.tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+}
+
+.tag {
+    background: #f4f3ee;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #777;
+}
+
+.card-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.card-actions button {
+    cursor: pointer;
+    border-radius: 9px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    background: white;
+    font-size: 11px;
+    font-weight: 700;
+    flex: 1;
+}
+
+.card-actions button:hover {
+    background: var(--light-green);
+}
+
+.card-actions .saved { color: #648750; }
+
+.page-intro { margin-bottom: 30px; }
+
+.page-intro p {
+    color: var(--muted);
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.toolbar input, .toolbar select {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px 15px;
+    outline: none;
+    color: var(--dark);
+}
+
+.toolbar input { flex: 1; min-width: 180px; }
+
+.toolbar input:focus, .toolbar select:focus {
+    border-color: var(--green);
+}
+
+.categories {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.category {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 9px 15px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.category.active {
+    background: var(--dark);
+    color: white;
+    border-color: var(--dark);
+}
+
+.generator {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 22px;
+    margin-top: 25px;
+}
+
+.generator-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.counter {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--bg);
+    padding: 7px 12px;
+    border-radius: 10px;
+}
+
+.counter button {
+    background: white;
+    border: none;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 19px;
+}
+
+.counter strong { min-width: 20px; text-align: center; }
+
+.generated {
+    margin-top: 20px;
+}
+
+.generated .quest-card {
+    background: #e6eddf;
+    border: none;
+}
+
+.empty {
+    background: white;
+    border-radius: 20px;
+    padding: 55px 20px;
+    text-align: center;
+    grid-column: 1/-1;
+}
+
+.empty div { font-size: 40px; margin-bottom: 12px; }
+.empty p { color: var(--muted); font-size: 13px; margin-top: 8px; }
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #aaa;
+    font-size: 11px;
+}
+
+@media(max-width:800px) {
+    header { padding: 0 4%; }
+    nav { gap: 0; }
+    nav button { padding: 9px 7px; font-size: 11px; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .hero { padding: 35px; }
+    .hero-decoration { opacity: .2; right: 3%; }
+}
+
+@media(max-width:550px) {
+    header { height: auto; min-height: 70px; flex-wrap: wrap; padding: 15px; gap: 10px; }
+    nav { order: 3; width: 100%; overflow-x: auto; }
+    nav button { white-space: nowrap; }
+    .profile { margin-left: auto; }
+    main { margin: 25px auto; padding: 0 15px; }
+    .grid { grid-template-columns: 1fr; }
+    .stats { gap: 8px; }
+    .stat { padding: 14px; }
+    .stat strong { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo" onclick="showPage('home')">
+        side<span>quests.</span>
+    </div>
+
+    <nav>
+        <button class="active" data-page="home" onclick="showPage('home')">Home</button>
+        <button data-page="solo" onclick="showPage('solo')">Solo</button>
+        <button data-page="group" onclick="showPage('group')">Groups</button>
+        <button data-page="explore" onclick="showPage('explore')">Explore</button>
+        <button data-page="saved" onclick="showPage('saved')">♡ Saved</button>
+        <button data-page="completed" onclick="showPage('completed')">Completed</button>
+    </nav>
+
+    <div class="profile">✳ EXPLORER</div>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+    <div class="hero">
+        <div class="eyebrow">WELCOME TO YOUR NEXT ADVENTURE</div>
+        <h1>Make life a little<br>more <span>interesting.</span></h1>
+        <p>
+            Find something new to do. Explore your city,
+            challenge yourself, make memories and enjoy the unexpected.
+        </p>
+        <button class="btn" onclick="showPage('explore')">
+            EXPLORE SIDEQUESTS ↗
+        </button>
+        <div class="hero-decoration">🌍</div>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <strong id="totalCount">0</strong>
+            <small>Available quests</small>
+        </div>
+        <div class="stat">
+            <strong id="savedCount">0</strong>
+            <small>Saved quests</small>
+        </div>
+        <div class="stat">
+            <strong id="doneCount">0</strong>
+            <small>Completed quests</small>
+        </div>
+    </div>
+
+    <div class="section-heading">
+        <div>
+            <h2>Choose your adventure</h2>
+            <p>What kind of explorer are you today?</p>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="quest-card" style="background:#e6eddf">
+            <div class="quest-emoji">🧍</div>
+            <h3>Solo adventures</h3>
+            <p>Do something for yourself. Discover, explore and get out of your comfort zone.</p>
+            <div style="margin-top:20px">
+                <button class="btn" onclick="showPage('solo')">EXPLORE SOLO →</button>
+            </div>
+        </div>
+
+        <div class="quest-card" style="background:#f3e5d9">
+            <div class="quest-emoji">👯</div>
+            <h3>Group adventures</h3>
+            <p>Bring your friends along. Create memories and do things together.</p>
+            <div style="margin-top:20px">
+                <button class="btn" onclick="showPage('group')">EXPLORE GROUPS →</button>
+            </div>
+        </div>
+
+        <div class="quest-card" style="background:#e7e0f1">
+            <div class="quest-emoji">🎲</div>
+            <h3>Feeling spontaneous?</h3>
+            <p>Let us choose your next sidequest. You don't need a plan.</p>
+            <div style="margin-top:20px">
+                <button class="btn" onclick="randomFromHome()">SURPRISE ME →</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="homeRandom" class="generated"></div>
+
+    <div class="section-heading">
+        <div>
+            <h2>Featured quests ✳</h2>
+            <p>Some ideas to get you started.</p>
+        </div>
+        <button class="text-button" onclick="showPage('explore')">See all →</button>
+    </div>
+
+    <div class="grid" id="featured"></div>
+
+</section>
+
+
+<!-- SOLO -->
+
+<section class="page" id="solo">
+
+    <div class="page-intro">
+        <div class="eyebrow">JUST YOU AND THE WORLD</div>
+        <h1>Solo <span>quests.</span> 🧍</h1>
+        <p>Take yourself on an adventure. Try new things, explore and enjoy your own company.</p>
+    </div>
+
+    <div class="toolbar">
+        <input id="soloSearch" placeholder="Search solo quests..." oninput="renderSolo()">
+        <select id="soloCategory" onchange="renderSolo()">
+            <option value="All">All categories</option>
+            <option>Adventure</option>
+            <option>Creative</option>
+            <option>Social</option>
+            <option>Mindful</option>
+            <option>Food</option>
+        </select>
+    </div>
+
+    <div class="grid" id="soloGrid"></div>
+
+</section>
+
+
+<!-- GROUPS -->
+
+<section class="page" id="group">
+
+    <div class="page-intro">
+        <div class="eyebrow">THE MORE THE MERRIER</div>
+        <h1>Group <span>quests.</span> 👯</h1>
+        <p>Gather your people. Find activities for your next hangout, afternoon or weekend.</p>
+    </div>
+
+    <div class="generator">
+        <h3>Who's joining the adventure?</h3>
+        <p class="muted" style="font-size:13px;margin-top:5px">
+            Choose your group size to find matching activities.
+        </p>
+
+        <div class="generator-row">
+            <div class="counter">
+                <button onclick="changeGroup(-1)">−</button>
+                <strong id="groupCount">3</strong>
+                <button onclick="changeGroup(1)">+</button>
+            </div>
+            <span class="muted" style="font-size:12px">People (2–15)</span>
+            <button class="btn" onclick="randomGroup()">PICK FOR US ↗</button>
+        </div>
+
+        <div id="groupRandom" class="generated"></div>
+    </div>
+
+    <div class="section-heading">
+        <div>
+            <h2>Find your group quest</h2>
+            <p>Activities matched to your group size.</p>
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <input id="groupSearch" placeholder="Search group quests..." oninput="renderGroup()">
+        <select id="groupCategory" onchange="renderGroup()">
+            <option value="All">All categories</option>
+            <option>Adventure</option>
+            <option>Creative</option>
+            <option>Social</option>
+            <option>Food</option>
+            <option>Games</option>
+        </select>
+    </div>
+
+    <div class="grid" id="groupGrid"></div>
+
+</section>
+
+
+<!-- EXPLORE -->
+
+<section class="page" id="explore">
+
+    <div class="page-intro">
+        <div class="eyebrow">FIND SOMETHING NEW</div>
+        <h1>Explore <span>everything.</span></h1>
+        <p>Browse all sidequests. Filter by category or search for something specific.</p>
+    </div>
+
+    <div class="toolbar">
+        <input id="exploreSearch" placeholder="What are you in the mood for?" oninput="renderExplore()">
+        <select id="exploreMode" onchange="renderExplore()">
+            <option value="All">Solo & groups</option>
+            <option value="solo">Solo only</option>
+            <option value="group">Groups only</option>
+        </select>
+    </div>
+
+    <div class="categories" id="categoryButtons"></div>
+
+    <div class="grid" id="exploreGrid"></div>
+
+</section>
+
+
+<!-- SAVED -->
+
+<section class="page" id="saved">
+
+    <div class="page-intro">
+        <div class="eyebrow">YOUR PERSONAL COLLECTION</div>
+        <h1>Saved <span>quests.</span> ♡</h1>
+        <p>All the adventures you want to try someday.</p>
+    </div>
+
+    <div class="grid" id="savedGrid"></div>
+
+</section>
+
+
+<!-- COMPLETED -->
+
+<section class="page" id="completed">
+
+    <div class="page-intro">
+        <div class="eyebrow">LOOK WHAT YOU'VE DONE</div>
+        <h1>Quest <span>completed.</span> ✳</h1>
+        <p>Your collection of adventures and memories.</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <strong id="completedNumber">0</strong>
+            <small>Quests finished</small>
+        </div>
+        <div class="stat">
+            <strong id="savedNumber">0</strong>
+            <small>Quests saved</small>
+        </div>
+        <div class="stat">
+            <strong id="progressNumber">0%</strong>
+            <small>Collection completed</small>
+        </div>
+    </div>
+
+    <div class="section-heading">
+        <h2>Your adventures</h2>
+    </div>
+
+    <div class="grid" id="completedGrid"></div>
+
+</section>
+
+</main>
+
+<footer>
+    SIDEQUESTS © 2026 · GO MAKE SOMETHING HAPPEN. ✳
+</footer>
+
+
+<script>
+
+// ======================================
+// SIDEQUEST DATABASE
+// ======================================
+
+const quests = [
+
+{ id:1, title:"The Random Bus Adventure", emoji:"🚌", type:"solo", category:"Adventure", min:1, max:1, time:"1–2 hours", difficulty:"Easy", desc:"Take public transport to a stop you've never visited. Explore the area and discover something you wouldn't normally find." },
+
+{ id:2, title:"Tourist in Your Own City", emoji:"📸", type:"solo", category:"Adventure", min:1, max:1, time:"2 hours", difficulty:"Easy", desc:"Explore your city like a tourist. Visit an unfamiliar street, find an interesting place and take five photos." },
+
+{ id:3, title:"The Appreciation Letter", emoji:"✉️", type:"solo", category:"Social", min:1, max:1, time:"30 min", difficulty:"Easy", desc:"Write a handwritten letter to someone who has made a positive difference in your life." },
+
+{ id:4, title:"A Day Without Algorithms", emoji:"📵", type:"solo", category:"Mindful", min:1, max:1, time:"1 hour", difficulty:"Medium", desc:"Spend an hour away from social media. Choose an activity without looking up recommendations." },
+
+{ id:5, title:"The Memory Map", emoji:"🗺️", type:"solo", category:"Creative", min:1, max:1, time:"40 min", difficulty:"Easy", desc:"Draw a map of places that hold special memories. Mark five locations and write why they matter." },
+
+{ id:6, title:"The 10 Euro Challenge", emoji:"💸", type:"solo", category:"Adventure", min:1, max:1, time:"2 hours", difficulty:"Medium", desc:"Plan the most creative afternoon possible on a small budget. Discover a new spot or try something different." },
+
+{ id:7, title:"Museum Explorer", emoji:"🖼️", type:"solo", category:"Adventure", min:1, max:1, time:"2 hours", difficulty:"Easy", desc:"Visit a museum or gallery. Find one artwork that surprises you and learn the story behind it." },
+
+{ id:8, title:"The Bookstore Mission", emoji:"📚", type:"solo", category:"Creative", min:1, max:1, time:"1 hour", difficulty:"Easy", desc:"Visit a bookstore or library. Find a book based only on its cover and read the first few pages." },
+
+{ id:9, title:"Cook Something New", emoji:"🥑", type:"solo", category:"Food", min:1, max:1, time:"1 hour", difficulty:"Medium", desc:"Find a recipe you've never tried and make it yourself. Experiment with a new ingredient." },
+
+{ id:10, title:"Sunset Collector", emoji:"🌅", type:"solo", category:"Mindful", min:1, max:1, time:"45 min", difficulty:"Easy", desc:"Find a safe, accessible public place with a view of the sunset. Leave your phone away and enjoy the moment." },
+
+{ id:11, title:"The Compliment Mission", emoji:"💌", type:"solo", category:"Social", min:1, max:1, time:"30 min", difficulty:"Easy", desc:"Give three genuine, friendly compliments during your day. Make someone's day a little better." },
+
+{ id:12, title:"Create a Mini Magazine", emoji:"📰", type:"solo", category:"Creative", min:1, max:1, time:"2 hours", difficulty:"Medium", desc:"Make a one-page magazine about your life. Add headlines, pictures, recommendations and a funny interview with yourself." },
+
+{ id:13, title:"The New Skill", emoji:"🎸", type:"solo", category:"Creative", min:1, max:1, time:"1 hour", difficulty:"Medium", desc:"Choose a skill you've always wanted to learn. Spend an hour exploring the basics." },
+
+{ id:14, title:"The Five-Star Review", emoji:"⭐", type:"solo", category:"Food", min:1, max:1, time:"1 hour", difficulty:"Easy", desc:"Visit a local café or business. If you enjoy the experience, leave a kind and honest review." },
+
+{ id:15, title:"The Outfit Challenge", emoji:"👕", type:"solo", category:"Creative", min:1, max:1, time:"30 min", difficulty:"Easy", desc:"Create three different outfits using clothes you already own. Give each outfit a name and a backstory." },
+
+{ id:16, title:"The Poetry Walk", emoji:"✍️", type:"solo", category:"Creative", min:1, max:1, time:"45 min", difficulty:"Easy", desc:"Go for a walk and write down five interesting things you notice. Turn them into a short poem." },
+
+{ id:17, title:"The Local History Hunt", emoji:"🏛️", type:"solo", category:"Adventure", min:1, max:1, time:"1 hour", difficulty:"Medium", desc:"Find an interesting historical place in your city and discover three facts about its past." },
+
+{ id:18, title:"The Dream Board", emoji:"✨", type:"solo", category:"Mindful", min:1, max:1, time:"1 hour", difficulty:"Easy", desc:"Create a vision board with places you want to visit, skills you want to learn and experiences you want to have." },
+
+
+// GROUP QUESTS
+
+{ id:19, title:"Create a Secret Handshake", emoji:"🤝", type:"group", category:"Games", min:2, max:15, time:"20 min", difficulty:"Easy", desc:"Invent your own completely ridiculous handshake. It needs at least five different moves and a name." },
+
+{ id:20, title:"The Friendship Awards", emoji:"🏆", type:"group", category:"Games", min:3, max:15, time:"30 min", difficulty:"Easy", desc:"Create fictional awards for everyone. Examples: Best Storyteller, Most Likely to Become Famous and Funniest Person." },
+
+{ id:21, title:"Build a Mini Olympics", emoji:"🥇", type:"group", category:"Games", min:3, max:15, time:"1 hour", difficulty:"Medium", desc:"Create four safe, silly competitions. Invent the rules, keep score and award an imaginary trophy." },
+
+{ id:22, title:"The Ultimate Playlist", emoji:"🎧", type:"group", category:"Social", min:2, max:15, time:"45 min", difficulty:"Easy", desc:"Everyone chooses two songs that represent their personality. Put them together into one playlist and explain your choices." },
+
+{ id:23, title:"Invent a New Tradition", emoji:"🎉", type:"group", category:"Creative", min:2, max:15, time:"45 min", difficulty:"Easy", desc:"Create a completely new tradition for your friend group. Give it a name and decide when it happens." },
+
+{ id:24, title:"The Photo Scavenger Hunt", emoji:"📷", type:"group", category:"Adventure", min:2, max:15, time:"1 hour", difficulty:"Medium", desc:"Find and photograph five things: something red, something vintage, something beautiful, something funny and something unusual." },
+
+{ id:25, title:"The Random Restaurant", emoji:"🍜", type:"group", category:"Food", min:2, max:10, time:"1 hour", difficulty:"Easy", desc:"Choose a local restaurant or café nobody in the group has visited. Try something new and rate the experience." },
+
+{ id:26, title:"The Compliment Circle", emoji:"💛", type:"group", category:"Social", min:3, max:15, time:"20 min", difficulty:"Easy", desc:"Go around the circle. Everyone says something they genuinely appreciate about the person next to them." },
+
+{ id:27, title:"The Mystery Destination", emoji:"🗺️", type:"group", category:"Adventure", min:2, max:8, time:"2 hours", difficulty:"Medium", desc:"Take turns suggesting safe public places to visit. Choose one together and explore somewhere new." },
+
+{ id:28, title:"The No-Laugh Challenge", emoji:"😂", type:"group", category:"Games", min:2, max:15, time:"20 min", difficulty:"Easy", desc:"Take turns telling your funniest stories or making ridiculous faces. The challenge is to keep a straight face." },
+
+{ id:29, title:"The Blind Art Challenge", emoji:"🎨", type:"group", category:"Creative", min:2, max:10, time:"30 min", difficulty:"Easy", desc:"Everyone draws the same object without looking at their paper. Compare the results and vote for the funniest." },
+
+{ id:30, title:"The Dream Business", emoji:"💡", type:"group", category:"Creative", min:2, max:8, time:"1 hour", difficulty:"Medium", desc:"Invent a fictional business together. Create its name, logo, product and a ridiculous advertisement." },
+
+{ id:31, title:"The Cooking Competition", emoji:"🍕", type:"group", category:"Food", min:2, max:8, time:"1 hour", difficulty:"Medium", desc:"Split into teams and create a snack using ingredients you already have. Have a friendly judging session." },
+
+{ id:32, title:"The Memory Game", emoji:"🧠", type:"group", category:"Games", min:3, max:15, time:"30 min", difficulty:"Easy", desc:"Everyone shares one memorable moment with the group. Try to guess who each memory belongs to." },
+
+{ id:33, title:"The Mini Film Festival", emoji:"🎬", type:"group", category:"Creative", min:3, max:10, time:"2 hours", difficulty:"Medium", desc:"Create short films on your phones. Give everyone a role and organize a tiny film premiere." },
+
+{ id:34, title:"The Kindness Mission", emoji:"🌻", type:"group", category:"Social", min:2, max:15, time:"1 hour", difficulty:"Easy", desc:"Find small, thoughtful ways to make other people's day better. Keep everything respectful and voluntary." },
+
+{ id:35, title:"The Alphabet Adventure", emoji:"🔤", type:"group", category:"Adventure", min:2, max:8, time:"1 hour", difficulty:"Medium", desc:"Explore your surroundings and photograph something beginning with each letter of your chosen word." },
+
+{ id:36, title:"The Dream Trip", emoji:"✈️", type:"group", category:"Creative", min:2, max:10, time:"1 hour", difficulty:"Easy", desc:"Plan your dream group trip. Choose a destination, activities, food and a realistic budget. Present your itinerary." },
+
+{ id:37, title:"The Trivia Tournament", emoji:"❓", type:"group", category:"Games", min:3, max:15, time:"45 min", difficulty:"Easy", desc:"Write trivia questions about random topics. Split into teams and host your own quiz night." },
+
+{ id:38, title:"The Future Predictions", emoji:"🔮", type:"group", category:"Social", min:3, max:15, time:"30 min", difficulty:"Easy", desc:"Write funny and kind predictions about where everyone will be in five years. Read them aloud." },
+
+{ id:39, title:"The Café Rating Tour", emoji:"☕", type:"group", category:"Food", min:2, max:8, time:"2 hours", difficulty:"Medium", desc:"Visit two local cafés and compare their atmosphere, drinks and overall experience." }
+
+];
+
+
+// ======================================
+// APP STATE
+// ======================================
+
+let groupSize = 3;
+let activeCategory = "All";
+let lastRandom = null;
+
+let saved = JSON.parse(localStorage.getItem("sqSaved") || "[]");
+let completed = JSON.parse(localStorage.getItem("sqCompleted") || "[]");
+
+
+// ======================================
+// NAVIGATION
+// ======================================
+
+function showPage(page) {
+
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(b => {
+        b.classList.toggle("active", b.dataset.page === page);
+    });
+
+    if(page === "saved") renderSaved();
+    if(page === "completed") renderCompleted();
+    if(page === "explore") renderExplore();
+    if(page === "solo") renderSolo();
+    if(page === "group") renderGroup();
+
+    updateStats();
+
+    window.scrollTo({top:0, behavior:"smooth"});
+}
+
+
+// ======================================
+// QUEST CARD
+// ======================================
+
+function questCard(q) {
+
+    const isSaved = saved.includes(q.id);
+    const isDone = completed.includes(q.id);
+
+    return `
+    <article class="quest-card">
+
+        <div class="quest-emoji">${q.emoji}</div>
+
+        <h3>${q.title}</h3>
+
+        <p>${q.desc}</p>
+
+        <div class="tags">
+            <span class="tag">${q.category}</span>
+            <span class="tag">⏱ ${q.time}</span>
+            <span class="tag">${q.difficulty}</span>
+        </div>
+
+        <div class="card-actions">
+            <button class="${isSaved ? 'saved' : ''}"
+                onclick="toggleSave(${q.id})">
+                ${isSaved ? '♥ Saved' : '♡ Save'}
+            </button>
+
+            <button onclick="toggleComplete(${q.id})">
+                ${isDone ? '✓ Completed' : '✓ Finish'}
+            </button>
+        </div>
+
+    </article>`;
+}
+
+function displayQuests(elementId, list) {
+
+    const element = document.getElementById(elementId);
+
+    if(!list.length) {
+        element.innerHTML = `
+        <div class="empty">
+            <div>🌱</div>
+            <h3>Nothing here yet!</h3>
+            <p>Explore some sidequests and add your favourites.</p>
+        </div>`;
+        return;
+    }
+
+    element.innerHTML = list.map(questCard).join("");
+}
+
+
+// ======================================
+// SOLO QUESTS
+// ======================================
+
+function renderSolo() {
+
+    const search = document.getElementById("soloSearch").value.toLowerCase();
+    const category = document.getElementById("soloCategory").value;
+
+    const list = quests.filter(q =>
+        q.type === "solo" &&
+        (category === "All" || q.category === category) &&
+        (q.title.toLowerCase().includes(search) ||
+         q.desc.toLowerCase().includes(search))
+    );
+
+    displayQuests("soloGrid", list);
+}
+
+
+// ======================================
+// GROUP QUESTS
+// ======================================
+
+function changeGroup(amount) {
+
+    groupSize += amount;
+
+    groupSize = Math.max(2, Math.min(15, groupSize));
+
+    document.getElementById("groupCount").textContent = groupSize;
+
+    renderGroup();
+    document.getElementById("groupRandom").innerHTML = "";
+}
+
+function renderGroup() {
+
+    const search = document.getElementById("groupSearch").value.toLowerCase();
+    const category = document.getElementById("groupCategory").value;
+
+    const list = quests.filter(q =>
+        q.type === "group" &&
+        groupSize >= q.min &&
+        groupSize <= q.max &&
+        (category === "All" || q.category === category) &&
+        (q.title.toLowerCase().includes(search) ||
+         q.desc.toLowerCase().includes(search))
+    );
+
+    displayQuests("groupGrid", list);
+}
+
+
+// ======================================
+// EXPLORE AND CATEGORIES
+// ======================================
+
+const categories = [
+    "All", "Adventure", "Creative", "Social",
+    "Mindful", "Food", "Games"
+];
+
+function renderCategoryButtons() {
+
+    document.getElementById("categoryButtons").innerHTML =
+        categories.map(c => `
+            <button class="category ${activeCategory === c ? 'active' : ''}"
+            onclick="selectCategory('${c}')">${c}</button>
+        `).join("");
+}
+
+function selectCategory(category) {
+    activeCategory = category;
+    renderExplore();
+}
+
+function renderExplore() {
+
+    renderCategoryButtons();
+
+    const search = document.getElementById("exploreSearch").value.toLowerCase();
+    const mode = document.getElementById("exploreMode").value;
+
+    const list = quests.filter(q =>
+        (activeCategory === "All" || q.category === activeCategory) &&
+        (mode === "All" || q.type === mode) &&
+        (q.title.toLowerCase().includes(search) ||
+         q.desc.toLowerCase().includes(search))
+    );
+
+    displayQuests("exploreGrid", list);
+}
+
+
+// ======================================
+// RANDOM QUEST GENERATOR
+// ======================================
+
+function getRandomQuest(type, count = 1) {
+
+    const available = quests.filter(q =>
+        q.type === type &&
+        count >= q.min &&
+        count <= q.max
+    );
+
+    if(!available.length) return null;
+
+    let choices = available.filter(q => q.id !== lastRandom);
+
+    if(!choices.length) choices = available;
+
+    const selected = choices[Math.floor(Math.random() * choices.length)];
+
+    lastRandom = selected.id;
+
+    return selected;
+}
+
+function randomFromHome() {
+
+    const quest = getRandomQuest("solo");
+
+    document.getElementById("homeRandom").innerHTML =
+        quest ? `
+        <div class="section-heading">
+            <h2>Your surprise quest ✨</h2>
+        </div>
+        ${questCard(quest)}
+        ` : "";
+
+    document.getElementById("homeRandom").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+function randomGroup() {
+
+    const quest = getRandomQuest("group", groupSize);
+
+    const target = document.getElementById("groupRandom");
+
+    if(!quest) {
+        target.innerHTML = `
+        <p class="muted">No quests available for this group size.</p>`;
+        return;
+    }
+
+    target.innerHTML = `
+        <h3 style="margin-bottom:15px">Your group's next adventure ✨</h3>
+        ${questCard(quest)}
+    `;
+}
+
+
+// ======================================
+// SAVE AND COMPLETE
+// ======================================
+
+function toggleSave(id) {
+
+    if(saved.includes(id)) {
+        saved = saved.filter(x => x !== id);
+    } else {
+        saved.push(id);
+    }
+
+    localStorage.setItem("sqSaved", JSON.stringify(saved));
+
+    refresh();
+}
+
+function toggleComplete(id) {
+
+    if(completed.includes(id)) {
+        completed = completed.filter(x => x !== id);
+    } else {
+        completed.push(id);
+    }
+
+    localStorage.setItem("sqCompleted", JSON.stringify(completed));
+
+    refresh();
+}
+
+function renderSaved() {
+
+    const list = quests.filter(q => saved.includes(q.id));
+
+    displayQuests("savedGrid", list);
+}
+
+function renderCompleted() {
+
+    const list = quests.filter(q => completed.includes(q.id));
+
+    displayQuests("completedGrid", list);
+
+    document.getElementById("completedNumber").textContent = completed.length;
+    document.getElementById("savedNumber").textContent = saved.length;
+
+    document.getElementById("progressNumber").textContent =
+        Math.round(completed.length / quests.length * 100) + "%";
+}
+
+
+// ======================================
+// STATISTICS
+// ======================================
+
+function updateStats() {
+
+    document.getElementById("totalCount").textContent = quests.length;
+    document.getElementById("savedCount").textContent = saved.length;
+    document.getElementById("doneCount").textContent = completed.length;
+}
+
+
+// ======================================
+// REFRESH ALL CONTENT
+// ======================================
+
+function refresh() {
+
+    updateStats();
+
+    renderSolo();
+    renderGroup();
+    renderExplore();
+    renderSaved();
+    renderCompleted();
+
+    document.getElementById("featured").innerHTML =
+        quests.slice(0,3).map(questCard).join("");
+}
+
+
+// ======================================
+// START APP
+// ======================================
+
+document.getElementById("featured").innerHTML =
+    quests.slice(0,3).map(questCard).join("");
+
+renderCategoryButtons();
+renderSolo();
+renderGroup();
+renderExplore();
+updateStats();
+
+</script>
+
+</body>
+</html>

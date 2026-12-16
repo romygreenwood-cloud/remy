@@ -1,0 +1,752 @@
+git status<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sidequests</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #f6f5f0;
+    --dark: #20251f;
+    --green: #b9d6a5;
+    --orange: #f4a477;
+    --purple: #c8b9e5;
+    --card: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #7b9b65;
+}
+
+.header-tag {
+    font-size: 12px;
+    color: #777;
+    background: white;
+    padding: 9px 16px;
+    border-radius: 30px;
+}
+
+main {
+    max-width: 900px;
+    margin: 65px auto;
+    padding: 0 25px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.intro .eyebrow {
+    color: #78936b;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 7vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -4px;
+}
+
+h1 span {
+    color: #7c9b69;
+}
+
+.intro p {
+    margin-top: 18px;
+    color: #777;
+    font-size: 16px;
+}
+
+.panel {
+    background: white;
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+}
+
+.step {
+    margin-bottom: 30px;
+}
+
+.step-title {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.options {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.option {
+    flex: 1;
+    min-width: 130px;
+    background: #f6f5f0;
+    border: 2px solid transparent;
+    border-radius: 15px;
+    padding: 20px 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+    font-family: inherit;
+    color: var(--dark);
+}
+
+.option:hover {
+    transform: translateY(-3px);
+}
+
+.option.selected {
+    border-color: #789b67;
+    background: #edf4e8;
+}
+
+.option .emoji {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.option strong {
+    font-size: 14px;
+}
+
+.option small {
+    display: block;
+    margin-top: 5px;
+    color: #888;
+    font-size: 11px;
+}
+
+.people-control {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.counter {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #f6f5f0;
+    border-radius: 15px;
+    padding: 10px 16px;
+}
+
+.counter button {
+    border: none;
+    background: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.counter span {
+    font-weight: 800;
+    font-size: 18px;
+    min-width: 20px;
+    text-align: center;
+}
+
+.people-note {
+    font-size: 12px;
+    color: #888;
+}
+
+.generate {
+    width: 100%;
+    padding: 19px;
+    border: none;
+    border-radius: 15px;
+    background: var(--dark);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.generate:hover {
+    background: #526c46;
+    transform: translateY(-2px);
+}
+
+.result-section {
+    margin-top: 55px;
+    display: none;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.result-header h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+}
+
+.result-header p {
+    font-size: 12px;
+    color: #888;
+    margin-top: 5px;
+}
+
+.quest-card {
+    background: var(--green);
+    border-radius: 25px;
+    padding: 35px;
+    min-height: 250px;
+    position: relative;
+    overflow: hidden;
+    animation: appear 0.4s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.quest-card.orange {
+    background: #f4d0b7;
+}
+
+.quest-card.purple {
+    background: #d8cbee;
+}
+
+.quest-card.yellow {
+    background: #f1e2a9;
+}
+
+.quest-number {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    opacity: 0.65;
+}
+
+.quest-emoji {
+    font-size: 40px;
+    margin: 20px 0 10px;
+}
+
+.quest-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+    letter-spacing: -1px;
+    max-width: 600px;
+}
+
+.quest-description {
+    margin-top: 12px;
+    line-height: 1.6;
+    font-size: 14px;
+    max-width: 600px;
+}
+
+.quest-info {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.tag {
+    background: rgba(255,255,255,0.55);
+    border-radius: 30px;
+    padding: 8px 13px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.quest-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.secondary {
+    padding: 14px 20px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    background: white;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.secondary:hover {
+    background: #f0f0e9;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 20px;
+    }
+
+    main {
+        margin: 35px auto;
+    }
+
+    .panel {
+        padding: 22px;
+    }
+
+    .quest-card {
+        padding: 25px;
+    }
+
+    .quest-card h3 {
+        font-size: 25px;
+    }
+
+    .people-control {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">side<span>quests.</span></div>
+    <div class="header-tag">MAKE LIFE LESS ORDINARY ✳️</div>
+</header>
+
+<main>
+
+<section class="intro">
+    <div class="eyebrow">YOUR NEXT ADVENTURE STARTS HERE</div>
+    <h1>Life is better<br>with <span>sidequests.</span></h1>
+    <p>Random plans. Unexpected memories. No special occasion needed.</p>
+</section>
+
+<section class="panel">
+
+    <div class="step">
+        <div class="step-title">01 — HOW ARE YOU PLAYING?</div>
+
+        <div class="options">
+            <button class="option selected" id="solo"
+                onclick="setMode('solo')">
+                <span class="emoji">🧍</span>
+                <strong>Solo</strong>
+                <small>Just me, myself & I</small>
+            </button>
+
+            <button class="option" id="group"
+                onclick="setMode('group')">
+                <span class="emoji">👯</span>
+                <strong>With a group</strong>
+                <small>More people, more chaos</small>
+            </button>
+        </div>
+    </div>
+
+    <div class="step" id="peopleStep" style="display:none">
+        <div class="step-title">02 — HOW MANY PEOPLE?</div>
+
+        <div class="people-control">
+            <div class="counter">
+                <button onclick="changePeople(-1)">−</button>
+                <span id="people">2</span>
+                <button onclick="changePeople(1)">+</button>
+            </div>
+            <div class="people-note">Choose between 2 and 15 people.</div>
+        </div>
+    </div>
+
+    <button class="generate" onclick="generateQuest()">
+        FIND MY SIDEQUEST ↗️
+    </button>
+
+</section>
+
+<section class="result-section" id="results">
+
+    <div class="result-header">
+        <div>
+            <h2>Your next sidequest</h2>
+            <p id="resultSubtitle">A little adventure is waiting for you.</p>
+        </div>
+        <div>✳️</div>
+    </div>
+
+    <div class="quest-card" id="questCard">
+        <div class="quest-number" id="questNumber">QUEST #001</div>
+        <div class="quest-emoji" id="questEmoji">🌍</div>
+        <h3 id="questTitle">Your adventure awaits.</h3>
+        <p class="quest-description" id="questDescription"></p>
+
+        <div class="quest-info">
+            <span class="tag" id="questTime"></span>
+            <span class="tag" id="questDifficulty"></span>
+            <span class="tag" id="questPeople"></span>
+        </div>
+    </div>
+
+    <div class="quest-actions">
+        <button class="generate" onclick="generateQuest()">
+            NEW SIDEQUEST ↻
+        </button>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    SIDEQUESTS © 2026 · GO MAKE SOMETHING HAPPEN.
+</footer>
+
+<script>
+
+// APP SETTINGS
+
+let mode = "solo";
+let peopleCount = 2;
+let previousQuest = -1;
+
+// SIDEQUEST DATABASE
+
+const quests = [
+
+    {
+        title: "The Random Bus Adventure",
+        emoji: "🚌",
+        description: "Take a bus or tram you've never taken before. Get off at an unfamiliar public stop and explore the area. Find something interesting you would normally never discover.",
+        time: "1–2 hours",
+        difficulty: "Easy",
+        type: "solo",
+        min: 1,
+        max: 1,
+        color: "green"
+    },
+
+    {
+        title: "The Compliment Mission",
+        emoji: "💌",
+        description: "Give three genuine, friendly compliments to people during your day. Make someone's day a little better without expecting anything back.",
+        time: "30 min",
+        difficulty: "Easy",
+        type: "both",
+        min: 1,
+        max: 15,
+        color: "orange"
+    },
+
+    {
+        title: "Tourist in Your Own City",
+        emoji: "📸",
+        description: "Explore your city like you've never been there before. Visit a street you've never walked down, discover a new spot and take five pictures of interesting things.",
+        time: "1–2 hours",
+        difficulty: "Easy",
+        type: "both",
+        min: 1,
+        max: 15,
+        color: "purple"
+    },
+
+    {
+        title: "The 10 Euro Challenge",
+        emoji: "💸",
+        description: "Set a small budget and plan the most creative afternoon possible. Find an unusual snack, visit somewhere new or create your own mini adventure.",
+        time: "2 hours",
+        difficulty: "Medium",
+        type: "both",
+        min: 1,
+        max: 8,
+        color: "yellow"
+    },
+
+    {
+        title: "Create a Secret Handshake",
+        emoji: "🤝",
+        description: "Invent your own completely ridiculous handshake. It needs at least five different moves and a name. Bonus points for making it unnecessarily complicated.",
+        time: "20 min",
+        difficulty: "Easy",
+        type: "group",
+        min: 2,
+        max: 10,
+        color: "green"
+    },
+
+    {
+        title: "The Random Restaurant",
+        emoji: "🍜",
+        description: "Find a local café or restaurant you've never visited. Try something new from the menu and rate the experience.",
+        time: "1 hour",
+        difficulty: "Easy",
+        type: "both",
+        min: 1,
+        max: 15,
+        color: "orange"
+    },
+
+    {
+        title: "The Photo Scavenger Hunt",
+        emoji: "📷",
+        description: "Find and photograph these five things: something red, something vintage, something that looks like a face, something beautiful and something completely random.",
+        time: "45 min",
+        difficulty: "Medium",
+        type: "both",
+        min: 1,
+        max: 15,
+        color: "purple"
+    },
+
+    {
+        title: "The Friendship Awards",
+        emoji: "🏆",
+        description: "Create completely fictional awards for everyone in your group. Examples: Most Likely to Become Famous, Best Storyteller or Most Random Thoughts. Make your own award ceremony.",
+        time: "30 min",
+        difficulty: "Easy",
+        type: "group",
+        min: 3,
+        max: 15,
+        color: "yellow"
+    },
+
+    {
+        title: "A Day Without Algorithms",
+        emoji: "📵",
+        description: "Spend an hour away from social media. Choose an activity without looking up recommendations. Let curiosity decide what happens next.",
+        time: "1 hour",
+        difficulty: "Medium",
+        type: "solo",
+        min: 1,
+        max: 1,
+        color: "green"
+    },
+
+    {
+        title: "Build a Mini Olympics",
+        emoji: "🥇",
+        description: "Create your own mini Olympics with at least four ridiculous but safe competitions. Invent the rules, keep score and award a completely unnecessary trophy.",
+        time: "1 hour",
+        difficulty: "Medium",
+        type: "group",
+        min: 3,
+        max: 15,
+        color: "orange"
+    },
+
+    {
+        title: "The Appreciation Letter",
+        emoji: "✉️",
+        description: "Write a handwritten letter to someone who has positively influenced your life. Tell them something you appreciate about them.",
+        time: "30 min",
+        difficulty: "Easy",
+        type: "solo",
+        min: 1,
+        max: 1,
+        color: "purple"
+    },
+
+    {
+        title: "Invent a New Tradition",
+        emoji: "🎉",
+        description: "Come up with a completely new tradition for your friend group. Give it a name, choose when it happens and decide what everyone has to do.",
+        time: "45 min",
+        difficulty: "Easy",
+        type: "group",
+        min: 2,
+        max: 15,
+        color: "yellow"
+    },
+
+    {
+        title: "The Five-Star Review",
+        emoji: "⭐",
+        description: "Visit a small local business, enjoy something they offer and leave a kind, honest review if you genuinely liked the experience.",
+        time: "1 hour",
+        difficulty: "Easy",
+        type: "both",
+        min: 1,
+        max: 15,
+        color: "green"
+    },
+
+    {
+        title: "The Memory Map",
+        emoji: "🗺️",
+        description: "Draw a map of places that hold special memories for you. Mark five locations and write one sentence about why each matters.",
+        time: "40 min",
+        difficulty: "Easy",
+        type: "solo",
+        min: 1,
+        max: 1,
+        color: "orange"
+    },
+
+    {
+        title: "The Ultimate Playlist",
+        emoji: "🎧",
+        description: "Everyone chooses two songs that represent their personality. Put them all into one playlist and listen to it together. Explain your choices.",
+        time: "45 min",
+        difficulty: "Easy",
+        type: "group",
+        min: 2,
+        max: 15,
+        color: "purple"
+    }
+
+];
+
+// MODE SELECTION
+
+function setMode(selectedMode) {
+
+    mode = selectedMode;
+
+    document.getElementById("solo")
+        .classList.toggle("selected", mode === "solo");
+
+    document.getElementById("group")
+        .classList.toggle("selected", mode === "group");
+
+    document.getElementById("peopleStep").style.display =
+        mode === "group" ? "block" : "none";
+}
+
+// PEOPLE COUNTER
+
+function changePeople(amount) {
+
+    peopleCount += amount;
+
+    if (peopleCount < 2) peopleCount = 2;
+    if (peopleCount > 15) peopleCount = 15;
+
+    document.getElementById("people").textContent = peopleCount;
+}
+
+// GENERATE SIDEQUEST
+
+function generateQuest() {
+
+    const availableQuests = quests.filter((quest, index) => {
+
+        const correctMode =
+            quest.type === "both" || quest.type === mode;
+
+        const correctPeople =
+            peopleCount >= quest.min &&
+            peopleCount <= quest.max;
+
+        return correctMode && correctPeople;
+    });
+
+    if (availableQuests.length === 0) {
+        alert("No sidequests found. Try another group size!");
+        return;
+    }
+
+    let randomIndex;
+
+    do {
+        randomIndex = Math.floor(
+            Math.random() * availableQuests.length
+        );
+    } while (
+        availableQuests.length > 1 &&
+        availableQuests[randomIndex] === previousQuest
+    );
+
+    const quest = availableQuests[randomIndex];
+
+    previousQuest = quest;
+
+    // DISPLAY RESULTS
+
+    document.getElementById("results").style.display = "block";
+
+    const card = document.getElementById("questCard");
+
+    card.className = "quest-card " + quest.color;
+
+    document.getElementById("questEmoji").textContent = quest.emoji;
+    document.getElementById("questTitle").textContent = quest.title;
+    document.getElementById("questDescription").textContent = quest.description;
+    document.getElementById("questTime").textContent = "⏱️ " + quest.time;
+    document.getElementById("questDifficulty").textContent = "✳️ " + quest.difficulty;
+
+    document.getElementById("questPeople").textContent =
+        mode === "solo" ? "🧍 Solo" : "👥 " + peopleCount + " people";
+
+    document.getElementById("questNumber").textContent =
+        "QUEST #" + String(quests.indexOf(quest) + 1).padStart(3, "0");
+
+    document.getElementById("resultSubtitle").textContent =
+        mode === "solo"
+        ? "A little adventure just for you."
+        : "Your group adventure is waiting.";
+
+    document.getElementById("results").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1071 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLASSY STUDIO | Custom Glass Cups</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #e8b9c8;
+    --light: #fbf5f6;
+    --dark: #292426;
+    --grey: #82787b;
+    --white: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+    background: white;
+}
+
+button, input, select { font-family: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+/* NAVIGATION */
+
+header {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-bottom: 1px solid #f0e9eb;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+}
+
+.logo span { color: var(--pink); }
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+nav a:hover { color: #c888a0; }
+
+.cart-button {
+    border: none;
+    background: var(--light);
+    padding: 12px 18px;
+    border-radius: 25px;
+    font-weight: 700;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 570px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 65px 10%;
+    background: #fbf5f6;
+    gap: 50px;
+}
+
+.hero-text small {
+    letter-spacing: 3px;
+    color: #bb879a;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px,6vw,70px);
+    line-height: 1.12;
+    margin: 22px 0;
+}
+
+.hero h1 span { color: #cb91a6; }
+
+.hero p {
+    color: var(--grey);
+    line-height: 1.8;
+    max-width: 430px;
+    margin-bottom: 30px;
+}
+
+.primary-button {
+    display: inline-block;
+    background: #dbaebe;
+    color: white;
+    padding: 15px 27px;
+    border-radius: 5px;
+    border: none;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.primary-button:hover {
+    background: #c58da1;
+    transform: translateY(-2px);
+}
+
+.hero img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* GENERAL SECTIONS */
+
+section { padding: 85px 10%; }
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading small {
+    color: #c48ca0;
+    letter-spacing: 3px;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--grey);
+    font-size: 14px;
+}
+
+/* PRODUCT CARDS */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.product {
+    border: 1px solid #eee7e9;
+    padding: 12px;
+    transition: .25s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px #0000000c;
+}
+
+.product img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    background: var(--light);
+}
+
+.product-info { padding: 17px 8px; }
+
+.product-info h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.product-info p {
+    font-size: 13px;
+    color: var(--grey);
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.price {
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.add-button {
+    background: var(--light);
+    color: #a36e82;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+/* DECAL LIBRARY */
+
+.decals-section { background: #fbf5f6; }
+
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.category-button {
+    padding: 10px 19px;
+    background: white;
+    border: 1px solid #eadde1;
+    border-radius: 30px;
+    color: #75676c;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.category-button.active,
+.category-button:hover {
+    background: #dbaebe;
+    color: white;
+    border-color: #dbaebe;
+}
+
+.decal-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 17px;
+}
+
+.decal {
+    background: white;
+    border: 1px solid #eee6e9;
+    padding: 18px 12px;
+    text-align: center;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.decal:hover,
+.decal.selected {
+    border: 2px solid #dbaebe;
+    transform: translateY(-3px);
+}
+
+.decal-art {
+    height: 100px;
+    display: grid;
+    place-items: center;
+    font-size: 43px;
+    background: #fbf7f8;
+    margin-bottom: 12px;
+    border-radius: 4px;
+}
+
+.decal h4 { font-size: 13px; }
+
+.decal p {
+    color: var(--grey);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* CUSTOM STUDIO */
+
+.customizer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: start;
+}
+
+.preview {
+    background: #fbf5f6;
+    padding: 30px;
+    text-align: center;
+    position: sticky;
+    top: 110px;
+}
+
+.preview h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.cup {
+    width: 175px;
+    height: 250px;
+    margin: auto;
+    position: relative;
+    border: 4px solid #b8dce1;
+    border-top: 7px solid #d3e8e9;
+    border-radius: 12px 12px 35px 35px;
+    background: linear-gradient(100deg,#ffffffbb,#d8f6f855,#ffffff99);
+    box-shadow: inset 8px 0 15px #ffffffbb,
+                8px 10px 15px #0000000a;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+}
+
+.cup::before {
+    content: "";
+    position: absolute;
+    height: 12px;
+    width: 180px;
+    top: -14px;
+    border: 4px solid #b8dce1;
+    border-radius: 50%;
+    background: #ffffffcc;
+}
+
+.cup-design {
+    font-size: 46px;
+    z-index: 2;
+}
+
+.cup-name {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 8px;
+    z-index: 2;
+    color: #b47c91;
+}
+
+.cup-straw {
+    position: absolute;
+    width: 7px;
+    height: 120px;
+    background: #e7b8c8;
+    top: -125px;
+    right: 25px;
+    transform: rotate(8deg);
+    border-radius: 5px;
+}
+
+.custom-controls h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.control-group { margin-bottom: 24px; }
+
+.control-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.control-group select,
+.control-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e9dfe2;
+    border-radius: 4px;
+    background: white;
+    font-size: 13px;
+}
+
+.colours {
+    display: flex;
+    gap: 12px;
+}
+
+.colour {
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px #ddd;
+}
+
+.colour.selected { outline: 2px solid #c58da1; }
+
+.custom-price {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 20px 0;
+}
+
+.full-button { width: 100%; }
+
+/* CART */
+
+.cart-section { background: #fbf5f6; }
+
+.cart-container {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border: 1px solid #eee5e8;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    gap: 12px;
+}
+
+.cart-item button {
+    border: none;
+    color: #b77c90;
+    background: none;
+}
+
+.cart-total {
+    text-align: right;
+    margin-top: 25px;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 30px;
+    color: var(--grey);
+}
+
+/* ORDER FORM */
+
+.order-form {
+    max-width: 650px;
+    margin: auto;
+}
+
+.order-form input,
+.order-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e8dfe2;
+    margin: 9px 0 18px;
+    font-family: inherit;
+}
+
+.order-form label {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.order-form textarea { min-height: 90px; }
+
+.order-message {
+    display: none;
+    padding: 20px;
+    margin-top: 20px;
+    background: #fbf5f6;
+    text-align: center;
+}
+
+/* FOOTER */
+
+footer {
+    background: #30292c;
+    color: white;
+    padding: 40px 10%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+footer p {
+    font-size: 12px;
+    color: #d7cbd0;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+    header {
+        height: auto;
+        padding: 20px 5%;
+        flex-wrap: wrap;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero, .customizer {
+        grid-template-columns: 1fr;
+    }
+
+    .hero { text-align: center; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .hero img { height: 300px; }
+
+    .products { grid-template-columns: 1fr 1fr; }
+    .decal-grid { grid-template-columns: repeat(2,1fr); }
+
+    .preview { position: relative; top: 0; }
+    section { padding: 65px 6%; }
+}
+
+@media(max-width:450px) {
+    .products { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="#home">GLASSY<span>.</span></a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#decals">Decal Library</a>
+        <a href="#customise">Customise</a>
+    </nav>
+
+    <a class="cart-button" href="#cart">Bag (<span id="cartCount">0</span>)</a>
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+    <div class="hero-text">
+        <small>THE CUSTOM GLASS STUDIO</small>
+
+        <h1>Your cup.<br>Your style.<br><span>Your creation.</span></h1>
+
+        <p>
+            Discover your new favourite everyday cup.
+            Choose your glass, pick your favourite decals
+            and create something completely your own.
+        </p>
+
+        <a href="#customise" class="primary-button">Create your cup →</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=1000"
+    alt="Beautiful drinks in glass cups">
+</div>
+
+<!-- SHOP -->
+
+<section id="shop">
+
+    <div class="section-heading">
+        <small>THE COLLECTION</small>
+        <h2>Shop our glassware</h2>
+        <p>Choose the perfect base for your custom creation.</p>
+    </div>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=700" alt="Glass tumbler">
+            <div class="product-info">
+                <h3>Classic Glass Cup</h3>
+                <p>Elegant everyday glass tumbler.</p>
+                <div class="product-bottom">
+                    <span class="price">€12.00</span>
+                    <button class="add-button" onclick="addProduct('Classic Glass Cup',12)">Add +</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1577937927133-66ef06acdf18?w=700" alt="Tall drinking glass">
+            <div class="product-info">
+                <h3>Tall Glass Cup</h3>
+                <p>Minimal, tall and perfect for iced drinks.</p>
+                <div class="product-bottom">
+                    <span class="price">€14.00</span>
+                    <button class="add-button" onclick="addProduct('Tall Glass Cup',14)">Add +</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=700" alt="Glass mug">
+            <div class="product-info">
+                <h3>Glass Mug</h3>
+                <p>A cute handle mug for everyday drinks.</p>
+                <div class="product-bottom">
+                    <span class="price">€15.00</span>
+                    <button class="add-button" onclick="addProduct('Glass Mug',15)">Add +</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- DECAL LIBRARY -->
+
+<section class="decals-section" id="decals">
+
+    <div class="section-heading">
+        <small>MAKE IT YOURS</small>
+        <h2>The Decal Library</h2>
+        <p>Browse our designs and select your favourites.</p>
+    </div>
+
+    <div class="categories">
+        <button class="category-button active" onclick="filterDecals('all',this)">All decals</button>
+        <button class="category-button" onclick="filterDecals('cute',this)">Cute</button>
+        <button class="category-button" onclick="filterDecals('flowers',this)">Flowers</button>
+        <button class="category-button" onclick="filterDecals('animals',this)">Animals</button>
+        <button class="category-button" onclick="filterDecals('aesthetic',this)">Aesthetic</button>
+        <button class="category-button" onclick="filterDecals('words',this)">Words</button>
+    </div>
+
+    <div class="decal-grid" id="decalGrid">
+
+        <div class="decal" data-category="cute" data-design="♡">
+            <div class="decal-art">♡</div>
+            <h4>Sweetheart</h4><p>Cute collection</p>
+        </div>
+
+        <div class="decal" data-category="flowers" data-design="🌸">
+            <div class="decal-art">🌸</div>
+            <h4>Cherry Blossom</h4><p>Flower collection</p>
+        </div>
+
+        <div class="decal" data-category="animals" data-design="🐱">
+            <div class="decal-art">🐱</div>
+            <h4>Little Kitty</h4><p>Animal collection</p>
+        </div>
+
+        <div class="decal" data-category="aesthetic" data-design="☁️">
+            <div class="decal-art">☁️</div>
+            <h4>Cloud Nine</h4><p>Aesthetic collection</p>
+        </div>
+
+        <div class="decal" data-category="flowers" data-design="🌷">
+            <div class="decal-art">🌷</div>
+            <h4>Tulip Garden</h4><p>Flower collection</p>
+        </div>
+
+        <div class="decal" data-category="cute" data-design="🎀">
+            <div class="decal-art">🎀</div>
+            <h4>Coquette Bow</h4><p>Cute collection</p>
+        </div>
+
+        <div class="decal" data-category="animals" data-design="🦋">
+            <div class="decal-art">🦋</div>
+            <h4>Butterfly</h4><p>Animal collection</p>
+        </div>
+
+        <div class="decal" data-category="aesthetic" data-design="☀️">
+            <div class="decal-art">☀️</div>
+            <h4>Sunshine</h4><p>Aesthetic collection</p>
+        </div>
+
+        <div class="decal" data-category="words" data-design="love">
+            <div class="decal-art">love</div>
+            <h4>Love Note</h4><p>Typography collection</p>
+        </div>
+
+        <div class="decal" data-category="words" data-design="angel">
+            <div class="decal-art">angel</div>
+            <h4>Angel Energy</h4><p>Typography collection</p>
+        </div>
+
+        <div class="decal" data-category="cute" data-design="🍓">
+            <div class="decal-art">🍓</div>
+            <h4>Strawberry</h4><p>Cute collection</p>
+        </div>
+
+        <div class="decal" data-category="flowers" data-design="🌼">
+            <div class="decal-art">🌼</div>
+            <h4>Daisy Days</h4><p>Flower collection</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CUSTOMISE -->
+
+<section id="customise">
+
+    <div class="section-heading">
+        <small>YOUR DESIGN, YOUR RULES</small>
+        <h2>Create your own cup</h2>
+        <p>Choose your glass, decal and personalised details.</p>
+    </div>
+
+    <div class="customizer">
+
+        <div class="preview">
+            <h3>Your live preview</h3>
+
+            <div class="cup">
+                <div class="cup-straw"></div>
+                <div class="cup-design" id="cupDesign">♡</div>
+                <div class="cup-name" id="cupName">Your name</div>
+            </div>
+
+            <p style="margin-top:30px;color:#82787b;font-size:12px">
+                Preview is illustrative. Actual decal appearance may vary.
+            </p>
+        </div>
+
+        <div class="custom-controls">
+
+            <h3>Design your glass</h3>
+
+            <div class="control-group">
+                <label>1. Choose your glass</label>
+                <select id="cupType" onchange="updatePrice()">
+                    <option value="12">Classic Glass Cup — €12</option>
+                    <option value="14">Tall Glass Cup — €14</option>
+                    <option value="15">Glass Mug — €15</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>2. Choose your straw colour</label>
+                <div class="colours">
+                    <button class="colour selected" style="background:#e8b9c8" onclick="chooseColour('#e8b9c8',this)"></button>
+                    <button class="colour" style="background:#a8d8ec" onclick="chooseColour('#a8d8ec',this)"></button>
+                    <button class="colour" style="background:#b9dba3" onclick="chooseColour('#b9dba3',this)"></button>
+                    <button class="colour" style="background:#d8c2e8" onclick="chooseColour('#d8c2e8',this)"></button>
+                    <button class="colour" style="background:#f3f0e9" onclick="chooseColour('#f3f0e9',this)"></button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>3. Your selected decal</label>
+                <input id="selectedDecal" value="♡ Sweetheart" readonly>
+                <p style="font-size:11px;color:#999;margin-top:7px">Select a design from the Decal Library above.</p>
+            </div>
+
+            <div class="control-group">
+                <label>4. Add your name or text</label>
+                <input id="customText" type="text" maxlength="16" placeholder="e.g. Romy" oninput="updatePreview()">
+            </div>
+
+            <div class="control-group">
+                <label>5. Add an extra decal (+ €2)</label>
+                <select id="extra" onchange="updatePrice()">
+                    <option value="0">No extra decal</option>
+                    <option value="2">Yes, add another (+€2)</option>
+                </select>
+            </div>
+
+            <div class="custom-price">
+                Total: <span id="total">€12.00</span>
+            </div>
+
+            <button class="primary-button full-button" onclick="addCustomCup()">
+                Add my custom cup to bag
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- CART -->
+
+<section class="cart-section" id="cart">
+
+    <div class="section-heading">
+        <small>YOUR SELECTION</small>
+        <h2>Your Shopping Bag</h2>
+        <p>All your favourite creations in one place.</p>
+    </div>
+
+    <div class="cart-container">
+        <div id="cartItems">
+            <div class="empty-cart">Your bag is currently empty ♡</div>
+        </div>
+
+        <div class="cart-total">
+            Total: €<span id="cartTotal">0.00</span>
+        </div>
+    </div>
+
+</section>
+
+<!-- ORDER -->
+
+<section id="order">
+
+    <div class="section-heading">
+        <small>ALMOST YOURS</small>
+        <h2>Place your order</h2>
+        <p>Enter your details to submit an order request.</p>
+    </div>
+
+    <form class="order-form" id="orderForm">
+
+        <label>Full name</label>
+        <input type="text" id="customerName" required placeholder="Your full name">
+
+        <label>Email address</label>
+        <input type="email" id="customerEmail" required placeholder="Your email">
+
+        <label>Delivery address</label>
+        <input type="text" id="customerAddress" required placeholder="Street, city, postcode">
+
+        <label>Additional notes</label>
+        <textarea id="customerNotes" placeholder="Any additional requests?"></textarea>
+
+        <button class="primary-button" type="submit" style="width:100%">
+            Submit order request
+        </button>
+
+    </form>
+
+    <div class="order-message" id="orderMessage"></div>
+
+</section>
+
+<footer>
+    <div>
+        <div class="logo">GLASSY<span>.</span></div>
+        <p>Custom glassware, made personal.</p>
+    </div>
+
+    <div>
+        <p>Instagram: @glassy.studio</p>
+        <p>Email: hello@glassy.studio</p>
+        <p>© 2026 GLASSY STUDIO</p>
+    </div>
+</footer>
+
+<script>
+
+// DECAL LIBRARY FILTER
+
+function filterDecals(category,button) {
+
+    document.querySelectorAll('.category-button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    document.querySelectorAll('.decal').forEach(decal => {
+        decal.style.display =
+            category === 'all' || decal.dataset.category === category
+            ? 'block' : 'none';
+    });
+}
+
+// SELECT DECAL
+
+let selectedDesign = '♡';
+let selectedDesignName = 'Sweetheart';
+
+document.querySelectorAll('.decal').forEach(decal => {
+
+    decal.addEventListener('click', () => {
+
+        document.querySelectorAll('.decal').forEach(d => {
+            d.classList.remove('selected');
+        });
+
+        decal.classList.add('selected');
+
+        selectedDesign = decal.dataset.design;
+        selectedDesignName = decal.querySelector('h4').textContent;
+
+        document.getElementById('selectedDecal').value =
+            selectedDesignName;
+
+        updatePreview();
+    });
+
+});
+
+// LIVE PREVIEW
+
+function updatePreview() {
+    document.getElementById('cupDesign').textContent = selectedDesign;
+
+    const name = document.getElementById('customText').value;
+
+    document.getElementById('cupName').textContent =
+        name || 'Your name';
+}
+
+// STRAW COLOUR
+
+function chooseColour(color,button) {
+
+    document.querySelectorAll('.colour').forEach(c => {
+        c.classList.remove('selected');
+    });
+
+    button.classList.add('selected');
+
+    document.querySelector('.cup-straw').style.background = color;
+}
+
+// PRICING
+
+function updatePrice() {
+
+    const base = Number(document.getElementById('cupType').value);
+    const extra = Number(document.getElementById('extra').value);
+
+    document.getElementById('total').textContent =
+        '€' + (base + extra).toFixed(2);
+}
+
+// SHOPPING CART
+
+let cart = [];
+
+function addProduct(name,price) {
+
+    cart.push({name,price});
+
+    renderCart();
+
+    alert(name + ' added to your bag!');
+}
+
+function addCustomCup() {
+
+    const base = Number(document.getElementById('cupType').value);
+    const extra = Number(document.getElementById('extra').value);
+
+    const text = document.getElementById('customText').value;
+
+    const colour = document.querySelector('.colour.selected').style.background;
+
+    cart.push({
+        name: 'Custom Cup',
+        design: selectedDesignName,
+        text: text || 'No name',
+        colour: colour,
+        price: base + extra
+    });
+
+    renderCart();
+
+    alert('Your custom cup has been added!');
+}
+
+function renderCart() {
+
+    const container = document.getElementById('cartItems');
+
+    document.getElementById('cartCount').textContent = cart.length;
+
+    if(cart.length === 0) {
+        container.innerHTML =
+            '<div class="empty-cart">Your bag is currently empty ♡</div>';
+    } else {
+
+        container.innerHTML = cart.map((item,index) => `
+            <div class="cart-item">
+                <div>
+                    <strong>${escapeHTML(item.name)}</strong>
+                    ${item.design ? `<p style="font-size:12px;color:#888">Decal: ${escapeHTML(item.design)} · Text: ${escapeHTML(item.text)}</p>` : ''}
+                    <p>€${item.price.toFixed(2)}</p>
+                </div>
+                <button onclick="removeItem(${index})">Remove ×</button>
+            </div>
+        `).join('');
+    }
+
+    const total = cart.reduce((sum,item) => sum + item.price,0);
+
+    document.getElementById('cartTotal').textContent = total.toFixed(2);
+}
+
+function removeItem(index) {
+    cart.splice(index,1);
+    renderCart();
+}
+
+// SAFE TEXT
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#39;'
+    })[char]);
+}
+
+// ORDER REQUEST DEMO
+
+document.getElementById('orderForm').addEventListener('submit',function(e) {
+
+    e.preventDefault();
+
+    if(cart.length === 0) {
+        alert('Please add a cup to your shopping bag first!');
+        return;
+    }
+
+    const name = document.getElementById('customerName').value;
+
+    const order = {
+        customer: name,
+        email: document.getElementById('customerEmail').value,
+        address: document.getElementById('customerAddress').value,
+        notes: document.getElementById('customerNotes').value,
+        items: cart
+    };
+
+    const message = document.getElementById('orderMessage');
+
+    message.style.display = 'block';
+
+    message.innerHTML = `
+        <h3>Thank you, ${escapeHTML(name)}! ♡</h3>
+        <p>Your order request has been prepared.</p>
+        <p>Total: €${cart.reduce((sum,item)=>sum+item.price,0).toFixed(2)}</p>
+        <p><strong>DEMO:</strong> Your order has not been sent or saved.
+        Connect a backend to receive real orders.</p>
+    `;
+
+    console.log('Demo order:',order);
+
+    message.scrollIntoView({behavior:'smooth'});
+
+});
+
+updatePrice();
+renderCart();
+
+</script>
+
+</body>
+</html>
